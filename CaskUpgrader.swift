@@ -519,7 +519,10 @@ struct ContentView: View {
             Button {
                 model.upgrade()
             } label: {
-                Label("Upgrade \(model.selectedCount) app\(model.selectedCount == 1 ? "" : "s")", systemImage: "arrow.up.circle.fill")
+                Label(model.selectedCount == 0
+                        ? "Nothing to upgrade"
+                        : "Upgrade \(model.selectedCount) app\(model.selectedCount == 1 ? "" : "s")",
+                      systemImage: model.selectedCount == 0 ? "checkmark.circle" : "arrow.up.circle.fill")
             }
             .buttonStyle(.borderedProminent)
             .disabled(model.isBusy || model.phase != .ready || model.selectedCount == 0)
