@@ -3,6 +3,19 @@
 A small native Mac app that runs `brew upgrade --cask --greedy` and shows what is happening.
 Not affiliated with Homebrew.
 
+## Why use it?
+If you install your Mac apps with Homebrew, `brew upgrade --cask --greedy` keeps all of them current, including apps that normally update themselves (Chrome, Slack, Zoom…). Cask Upgrader puts that command in a window, so you can see and control what happens:
+
+- **See before you upgrade.** It lists every outdated app with its old and new version. Untick anything you want to leave alone.
+- **Follow the progress.** A progress bar shows how far along it is ("3 of 7 · upgrading firefox"), with a tick or cross per app and a live log. The log is also saved to a file, for when something fails.
+- **Password prompts just work.** When an app needs your admin password, you get a normal macOS password box instead of a stuck Terminal prompt. The password goes straight to `sudo` and is never stored.
+- **No false alarms from fonts.** Fonts and other casks without a version number always look "outdated" to Homebrew. The app puts them in their own group, unticked, so they don't get in the way.
+
+**Trade-offs, honestly:**
+- One Terminal command does the same job. This app adds visibility and convenience, not new powers.
+- Progress counts apps, not megabytes. Homebrew doesn't report an overall percentage.
+- The app isn't signed by Apple or notarized, so you build it yourself from source. It takes about a minute (see below).
+
 ## What it does
 1. On launch it runs `brew update` (you can untick this) and then `brew outdated --cask --greedy --json=v2`.
 2. It lists every outdated app with installed version → new version. Untick any you want to skip.
